@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-1: #0f1724; /* deep navy */
+  --bg-2: #11121a; /* almost-black */
+  --accent: #8b5cf6; /* purple */
+  --muted: #9ca3af;
+}
+
+body {
+  background: radial-gradient(1200px 400px at 10% 10%, rgba(139,92,246,0.06), transparent), linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  color: #e6eef8;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Small helper for skill tags when not using @apply in CSS files */
+.skill-tag {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(139,92,246,0.6);
+  color: rgba(171,139,250,0.95);
+  background: rgba(15,23,36,0.14);
+}
+
+/* Navigation shadow pill */
+.nav-pill {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  padding: 0.6rem 1.2rem;
+  border-radius: 9999px;
+}
