@@ -25,9 +25,16 @@ async function ensureRequestIds(entries: any[]): Promise<any[]> {
 }
 
 export default async function AdminPage() {
-  const adminSecret = process.env.ADMIN_SECRET;
+  const adminSecret = "portfolio_secret_key_2025";
   const cookieStore = await cookies();
   const cookie = cookieStore.get('admin-token')?.value;
+  
+  console.log('Debug - Admin page:', { 
+    cookiePresent: !!cookie,
+    cookieValue: cookie,
+    expectedSecret: adminSecret,
+    matches: cookie === adminSecret
+  });
 
   // If admin token matches secret, show stored requests
   if (adminSecret && cookie === adminSecret) {

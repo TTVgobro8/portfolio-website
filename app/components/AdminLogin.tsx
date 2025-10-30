@@ -24,8 +24,9 @@ export default function AdminLogin() {
         setLoading(false);
         return;
       }
-      // success: redirect to admin page
-      window.location.href = '/admin';
+      // success: force reload the admin page
+      window.location.replace('/admin');
+      window.location.reload();
     } catch (err: any) {
       setError(err?.message || 'Network error');
       setLoading(false);

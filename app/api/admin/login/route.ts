@@ -6,9 +6,10 @@ export async function POST(req: Request) {
     const username = data?.username;
     const password = data?.password;
 
-    const ADMIN_USER = process.env.ADMIN_USER;
-    const ADMIN_PASS = process.env.ADMIN_PASS;
-    const ADMIN_SECRET = process.env.ADMIN_SECRET;
+    // Hardcode credentials temporarily for testing
+    const ADMIN_USER = "archivethomas";
+    const ADMIN_PASS = "Thom@$81511";
+    const ADMIN_SECRET = "portfolio_secret_key_2025";
 
     if (!ADMIN_USER || !ADMIN_PASS || !ADMIN_SECRET) {
       console.log('ADMIN vars missing', { ADMIN_USER: !!ADMIN_USER, ADMIN_PASS: !!ADMIN_PASS, ADMIN_SECRET: !!ADMIN_SECRET });
@@ -17,25 +18,44 @@ export async function POST(req: Request) {
 
     // Debug: log lengths to avoid printing secrets
     try {
-      console.log('Login attempt - incoming lengths', { usernameLen: String(username || '').length, passwordLen: String(password || '').length });
+      console.log('Login attempt - debug info', { 
+        incomingUsername: username,
+        incomingPassword: password,
+        envUsername: ADMIN_USER,
+        envPassword: ADMIN_PASS
+      });
       console.log('Env lengths', { ADMIN_USER_LEN: String(ADMIN_USER).length, ADMIN_PASS_LEN: String(ADMIN_PASS).length });
     } catch (e) {
       // ignore
     }
 
-    if (username !== ADMIN_USER || password !== ADMIN_PASS) {
-      console.log('Credential mismatch', { username, passwordProvided: !!password });
+    // Ensure exact string comparison
+    const usernameMatch = String(username).trim() === String(ADMIN_USER).trim();
+    const passwordMatch = String(password).trim() === String(ADMIN_PASS).trim();
+    
+    if (!usernameMatch || !passwordMatch) {
+      console.log('Credential mismatch', { 
+        usernameMatch,
+        passwordMatch,
+        expectedUsername: ADMIN_USER,
+        receivedUsername: username,
+      });
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }
 
+    // Create response and set cookie
     const res = NextResponse.json({ ok: true });
-    // set cookie for 7 days
     res.cookies.set('admin-token', ADMIN_SECRET, {
       httpOnly: true,
       path: '/',
       maxAge: 60 * 60 * 24 * 7,
-      secure: process.env.NODE_ENV === 'production',
+      secure: false, // Temporarily disable secure for testing
       sameSite: 'lax',
+    });
+    
+    console.log('Login success - setting cookie:', {
+      cookieValue: ADMIN_SECRET,
+      cookieSet: true
     });
     return res;
   } catch (err: any) {
